@@ -1,10 +1,10 @@
 // DATA
 const navLinks = [
-  { id: 'vision', label: 'Notre Vision', href: '#vision' },
-  { id: 'methodology', label: 'Méthodologie', href: '#methodology' },
-  { id: 'it', label: 'IT & Infrastructure', href: '#it' },
-  { id: 'digital', label: 'Agence Digitale', href: '#digital' },
-  { id: 'contact', label: 'Contact', href: '#contact' },
+  { id: 'vision', label: 'Notre Vision', href: '/#vision' },
+  { id: 'methodology', label: 'Méthodologie', href: '/#methodology' },
+  { id: 'it', label: 'IT & Infra', href: '/infrastructure-it' },
+  { id: 'digital', label: 'Agence Digitale', href: '/agence-et-creation' },
+  { id: 'contact', label: 'Contact', href: '/#contact' },
 ] as const
 
 // PRESTENTATION
@@ -14,7 +14,7 @@ import { MobileMenu } from './MobileMenu'
 
 export function Navigation() {
   return (
-    <header className="bg-background/80 border-brand-silver/20 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md">
+    <header className="bg-background/80 border-brand-silver/10 fixed top-0 right-0 left-0 z-50 border-b backdrop-blur-md">
       <div className="container mx-auto flex h-20 items-center justify-between px-4">
         <Link href="/" className="z-50 flex items-center gap-2">
           <Image
@@ -32,16 +32,16 @@ export function Navigation() {
             <Link
               key={link.id}
               href={link.href}
-              className="text-foreground/80 hover:text-brand-azure text-sm font-medium transition-colors"
+              className="text-brand-silver text-sm font-bold tracking-wide uppercase transition-colors hover:text-white"
             >
               {link.label}
             </Link>
           ))}
           <Link
-            href="#contact"
-            className="bg-brand-azure text-brand-white hover:bg-brand-night rounded-full px-5 py-2.5 text-sm font-medium transition-colors"
+            href="/#contact"
+            className="text-brand-azure border-brand-azure/30 hover:bg-brand-azure rounded-full border bg-white/5 px-6 py-2.5 text-sm font-bold tracking-wide uppercase shadow-[0_0_15px_rgba(43,145,208,0.2)] transition-all hover:text-white hover:shadow-[0_0_20px_rgba(43,145,208,0.5)]"
           >
-            Démarrer un projet
+            Démarrer
           </Link>
         </nav>
 

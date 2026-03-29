@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { Inter } from 'next/font/google'
+import { Outfit } from 'next/font/google'
 import './globals.css'
 import { Navigation } from '@/components/layout/Navigation'
+import { Footer } from '@/components/layout/Footer'
+import { Loader } from '@/components/ui/Loader'
 
-const inter = Inter({
-  variable: '--font-inter',
+const outfit = Outfit({
+  variable: '--font-outfit',
   subsets: ['latin'],
 })
 
@@ -21,9 +23,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="fr" className="scroll-smooth">
-      <body className={`${inter.variable} font-sans antialiased`}>
+      <body
+        className={`${outfit.variable} text-foreground bg-background selection:bg-brand-azure/30 font-sans antialiased selection:text-white`}
+      >
+        <Loader />
         <Navigation />
         <main>{children}</main>
+        <Footer />
       </body>
     </html>
   )

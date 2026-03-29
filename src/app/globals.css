@@ -1,9 +1,10 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&display=swap');
 @import 'tailwindcss';
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-inter);
+  --font-sans: 'Outfit', ui-sans-serif, system-ui, sans-serif;
 
   /* Brand colors */
   --color-brand-night: #0a1f2d;
@@ -13,13 +14,14 @@
 }
 
 :root {
-  --background: #ffffff;
-  --foreground: #0a1f2d;
+  /* Default to dark mode for the premium cyber aesthetic */
+  --background: #050f16;
+  --foreground: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a1f2d;
+    --background: #050f16;
     --foreground: #ffffff;
   }
 }
@@ -27,8 +29,17 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans), sans-serif;
+  font-family: 'Outfit', sans-serif !important;
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: 'Outfit', sans-serif !important;
 }
 
 /* Custom scrollbar for Awwwards feel */
@@ -44,4 +55,36 @@ body {
 }
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-brand-azure);
+}
+
+/* UI Style Overlay Utilities */
+
+/* Elegant Text Gradient */
+@utility text-gradient-azure {
+  background: linear-gradient(to right, #ffffff, var(--color-brand-azure));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glowing Neon Elements */
+@utility glow-azure {
+  box-shadow: 0 0 20px 0px rgba(43, 145, 208, 0.3);
+}
+
+@utility glow-azure-strong {
+  box-shadow: 0 0 30px 5px rgba(43, 145, 208, 0.5);
+}
+
+/* Text glow */
+@utility text-shadow-azure {
+  text-shadow: 0 0 15px rgba(43, 145, 208, 0.6);
+}
+
+/* Glassmorphism Panel */
+@utility glass-panel {
+  background: rgba(10, 31, 45, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(192, 192, 192, 0.1);
 }
