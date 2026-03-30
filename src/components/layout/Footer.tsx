@@ -24,7 +24,7 @@ const footerLinks = {
 // PRESENTATION
 export function Footer() {
   return (
-    <footer className="bg-brand-night relative overflow-hidden border-t border-white/5 pt-20 pb-10">
+    <footer className="bg-brand-night relative overflow-hidden border-t border-white/5 py-12 md:pt-20 md:pb-10">
       {/* Background Decorative Element */}
       <div className="bg-brand-azure/5 pointer-events-none absolute right-0 bottom-0 h-[500px] w-[500px] rounded-full blur-[120px]"></div>
 
