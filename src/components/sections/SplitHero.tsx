@@ -8,30 +8,6 @@ import Image from 'next/image'
 
 // --- COMPONENTS ---
 
-const DataStream = ({ side }: { side: 'left' | 'right' }) => {
-  return (
-    <div
-      className={`pointer-events-none absolute inset-0 overflow-hidden opacity-20 ${side === 'left' ? 'rotate-[-10deg]' : 'rotate-[10deg]'}`}
-    >
-      {[...Array(5)].map((_, i) => (
-        <motion.div
-          key={i}
-          initial={{ y: -100, opacity: 0 }}
-          animate={{ y: ['0%', '100%'], opacity: [0, 1, 0] }}
-          transition={{
-            duration: 3 + i,
-            repeat: Infinity,
-            ease: 'linear',
-            delay: i * 0.8,
-          }}
-          className="via-brand-azure absolute h-40 w-px bg-gradient-to-b from-transparent to-transparent"
-          style={{ left: `${20 * i}%` }}
-        />
-      ))}
-    </div>
-  )
-}
-
 export function SplitHero() {
   const [hoveredSide, setHoveredSide] = useState<'left' | 'right' | null>(null)
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 })
@@ -116,62 +92,51 @@ export function SplitHero() {
         onMouseLeave={() => setHoveredSide(null)}
         onClick={() => router.push('/infrastructure-it')}
       >
-        {/* BG Layer with Parallax */}
-        <motion.div
-          style={{
-            x: useTransform(springX, (x) => x * -0.5),
-            y: useTransform(springY, (y) => y * -0.5),
-          }}
-          className="absolute inset-0"
+        {/* Textured BG Layer */}
+        <motion.div 
+          style={{ x: useTransform(springX, x => x * -0.5), y: useTransform(springY, y => y * -0.5) }}
+          className="absolute inset-0 bg-brand-night"
         >
-          <Image
-            src="/hero-it.png"
-            alt="IT"
-            fill
-            className="object-cover opacity-30 grayscale transition-all duration-1000 group-hover/side:grayscale-0"
+          <Image 
+            src="/hero-texture.jpg" 
+            alt="Texture" 
+            fill 
+            className="object-cover opacity-60 mix-blend-multiply pointer-events-none" 
           />
-          <div className="bg-brand-night/90 blend-multiply absolute inset-0" />
-          <DataStream side="left" />
         </motion.div>
 
         {/* Content Block with independent Parallax */}
-        <motion.div
-          className="absolute inset-y-0 left-[25%] flex w-full max-w-2xl -translate-x-1/2 items-center justify-center px-4"
-          style={{
-            x: useTransform(springX, (x) => x * 0.8),
-            y: useTransform(springY, (y) => y * 0.8),
-          }}
+        <motion.div 
+          className="absolute inset-y-0 left-[25%] flex items-center justify-center -translate-x-1/2 w-full max-w-2xl px-4"
+          style={{ x: useTransform(springX, x => x * 0.8), y: useTransform(springY, y => y * 0.8) }}
         >
           <div className="relative w-full text-center">
-            <motion.div
+            <motion.div 
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: hoveredSide === 'right' ? 0.1 : 1, x: 0 }}
               className="relative p-10 md:p-14"
             >
               {/* Refined Rounded Tech Box Background */}
-              <div className="bg-brand-night/40 group-hover/side:border-brand-azure/50 absolute inset-y-0 right-[-100vw] left-0 rounded-[2.5rem] border border-white/10 shadow-2xl backdrop-blur-md transition-all"></div>
-
+              <div className="absolute inset-y-0 left-0 right-[-100vw] bg-brand-night/40 backdrop-blur-md rounded-[2.5rem] border border-white/10 shadow-2xl transition-all group-hover/side:border-brand-azure/50"></div>
+              
               <div className="relative z-10 flex flex-col items-center">
-                <div className="text-brand-silver/50 mb-6 flex items-center gap-3 font-mono text-[10px] tracking-widest uppercase">
-                  <div className="h-px w-10 bg-current"></div>
+                <div className="flex items-center gap-3 mb-6 text-brand-silver/50 font-mono text-[10px] tracking-widest uppercase">
+                  <div className="w-10 h-px bg-current"></div>
                   <span>IT // Infrastructure</span>
-                  <div className="h-px w-10 bg-current"></div>
+                  <div className="w-10 h-px bg-current"></div>
                 </div>
-
-                <h2 className="mb-4 text-center text-3xl font-black tracking-tight text-white md:text-5xl lg:text-5xl">
-                  Infrastructure &<br />
-                  <span className="text-brand-silver group-hover/side:text-brand-azure transition-colors">
-                    Solutions
-                  </span>
+                
+                <h2 className="text-3xl md:text-5xl lg:text-5xl font-black text-white tracking-tight mb-4 text-center">
+                  Infrastructure &<br /><span className="text-brand-silver group-hover/side:text-brand-azure transition-colors">Solutions</span>
                 </h2>
-
-                <p className="text-brand-silver/90 mb-8 max-w-sm text-center text-lg">
+                
+                <p className="text-lg text-brand-silver/90 mb-8 max-w-sm text-center">
                   L'ingénierie matérielle au service de votre résilience.
                 </p>
 
-                <div className="border-brand-silver/20 hover:bg-brand-silver/20 group/btn inline-flex items-center gap-3 rounded-full border bg-white/5 px-6 py-3 font-bold text-white transition-colors">
+                <div className="inline-flex items-center gap-3 text-white font-bold px-6 py-3 rounded-full bg-white/5 border border-brand-silver/20 hover:bg-brand-silver/20 transition-colors group/btn">
                   Découvrir le Pôle IT
-                  <ArrowRight className="h-5 w-5 group-hover/btn:translate-x-1" />
+                  <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1" />
                 </div>
               </div>
             </motion.div>
@@ -181,67 +146,58 @@ export function SplitHero() {
 
       {/* RIGHT SIDE: DIGITAL AGENCY */}
       <motion.div
-        className="group/side absolute inset-0 cursor-pointer overflow-hidden"
+        className="absolute inset-0 cursor-pointer overflow-hidden group/side"
         animate={{ clipPath: rightClipPath }}
         transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
         onMouseEnter={() => setHoveredSide('right')}
         onMouseLeave={() => setHoveredSide(null)}
         onClick={() => router.push('/agence-et-creation')}
       >
-        {/* BG Layer with Parallax */}
-        <motion.div
-          style={{
-            x: useTransform(springX, (x) => x * -0.5),
-            y: useTransform(springY, (y) => y * -0.5),
-          }}
-          className="absolute inset-0"
+        {/* Textured BG Layer */}
+        <motion.div 
+          style={{ x: useTransform(springX, x => x * -0.5), y: useTransform(springY, y => y * -0.5) }}
+          className="absolute inset-0 bg-brand-azure"
         >
-          <Image
-            src="/hero-digital.png"
-            alt="Digital"
-            fill
-            className="object-cover opacity-30 contrast-125 md:left-[20%]"
+           <Image 
+            src="/hero-texture.jpg" 
+            alt="Texture" 
+            fill 
+            className="object-cover opacity-70 mix-blend-multiply pointer-events-none" 
           />
-          <div className="bg-brand-azure/80 absolute inset-0 mix-blend-multiply" />
-          <DataStream side="right" />
         </motion.div>
 
         {/* Content Block with independent Parallax */}
-        <motion.div
-          className="absolute inset-y-0 left-[75%] flex w-full max-w-2xl -translate-x-1/2 items-center justify-center px-4"
-          style={{
-            x: useTransform(springX, (x) => x * 0.8),
-            y: useTransform(springY, (y) => y * 0.8),
-          }}
+        <motion.div 
+          className="absolute inset-y-0 left-[75%] flex items-center justify-center -translate-x-1/2 w-full max-w-2xl px-4"
+          style={{ x: useTransform(springX, x => x * 0.8), y: useTransform(springY, y => y * 0.8) }}
         >
           <div className="relative w-full text-center">
-            <motion.div
+            <motion.div 
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: hoveredSide === 'left' ? 0.1 : 1, x: 0 }}
               className="relative p-10 md:p-14"
             >
-              {/* Refined Rounded Tech Box Background */}
-              <div className="bg-brand-azure/20 absolute inset-y-0 right-0 left-[-100vw] rounded-[2.5rem] border border-white/20 shadow-2xl backdrop-blur-md"></div>
+               {/* Refined Rounded Tech Box Background */}
+               <div className="absolute inset-y-0 left-[-100vw] right-0 bg-brand-azure/20 backdrop-blur-md rounded-[2.5rem] border border-white/20 shadow-2xl"></div>
 
-              <div className="relative z-10 flex flex-col items-center">
-                <div className="mb-6 flex items-center justify-center gap-3 font-mono text-[10px] tracking-widest text-white/50 uppercase">
-                  <div className="h-px w-10 bg-current"></div>
+               <div className="relative z-10 flex flex-col items-center">
+                <div className="flex items-center justify-center gap-3 mb-6 text-white/50 font-mono text-[10px] tracking-widest uppercase">
+                  <div className="w-10 h-px bg-current"></div>
                   <span>Agence // Digitale</span>
-                  <div className="h-px w-10 bg-current"></div>
+                  <div className="w-10 h-px bg-current"></div>
                 </div>
-
-                <h2 className="mb-4 text-center text-3xl font-black tracking-tight text-white md:text-5xl lg:text-5xl">
-                  Agence &<br />
-                  <span className="text-white/80">Création</span>
+                
+                <h2 className="text-3xl md:text-5xl lg:text-5xl font-black text-white tracking-tight mb-4 text-center">
+                  Agence &<br /><span className="text-white/80">Création</span>
                 </h2>
-
-                <p className="mb-8 max-w-sm text-center text-lg text-white/90">
+                
+                <p className="text-lg text-white/90 mb-8 max-w-sm text-center">
                   Nous transformons votre image en levier de conversion.
                 </p>
 
-                <div className="text-brand-azure hover:bg-brand-silver group/btn inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-bold transition-colors">
+                <div className="inline-flex items-center gap-3 text-brand-azure font-bold px-6 py-3 rounded-full bg-white hover:bg-brand-silver transition-colors group/btn">
                   Découvrir le Digital
-                  <ArrowRight className="h-5 w-5 group-hover/btn:translate-x-1" />
+                  <ArrowRight className="w-5 h-5 group-hover/btn:translate-x-1" />
                 </div>
               </div>
             </motion.div>
